@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open Current HTML in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${file}"
+    },
+    {
+      "name": "Open Current HTML in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${file}"
+    }
+  ]
+}
