@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karim Halawani – Front-End Developer Portfolio</title>
+<meta name="description" content="Personal portfolio of Karim Halawani, a front-end developer building fast, accessible web apps and design systems with Tailwind CSS and GSAP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#F3F6F8;--fg:#0F1C26;--muted:#44566A;--card:#FFFFFF;--line:#B8C5D0;--accent:#1F4FD8;--accent-fg:#FFFFFF;--tint:#DCE6FF;--err:#B3261E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0C141B;--fg:#E8EEF3;--muted:#A3B3C2;--card:#142029;--line:#3A4C5A;--accent:#7FA2FF;--accent-fg:#0C141B;--tint:#1B2C4F;--err:#FF9A92}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0C141B;--fg:#E8EEF3;--muted:#A3B3C2;--card:#142029;--line:#3A4C5A;--accent:#7FA2FF;--accent-fg:#0C141B;--tint:#1B2C4F;--err:#FF9A92}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--fg);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,.display{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--accent);color:var(--accent-fg);padding:.7rem 1rem;border-radius:8px;z-index:60;font-weight:600}
+.skip:focus{top:1rem}
+.chip{border:2px solid var(--line);min-height:44px;padding:.4rem 1rem;border-radius:999px;font-weight:600;background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card:focus-within{border-color:var(--accent)}
+.thumb{aspect-ratio:16/9;background:var(--tint);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.card:hover .thumb img{transform:scale(1.03)}
+.tag{font-size:.8rem;border:1px solid var(--line);padding:.1rem .6rem;border-radius:999px;color:var(--muted)}
+.stretch{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hw span{display:inline-block}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--accent);color:var(--accent-fg);font-weight:600;padding:.6rem 1.4rem;border-radius:10px;border:2px solid var(--accent);cursor:pointer}
+.btn.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+.nav a{padding:.5rem .25rem;font-weight:600;border-bottom:3px solid transparent}
+.nav a[aria-current="true"]{border-color:var(--accent)}
+.field{width:100%;min-height:44px;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:.6rem .9rem;font:inherit}
+.field[aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-weight:600;font-size:.9rem;margin-top:.3rem}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:0;width:min(92vw,34rem);max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(5,10,15,.65)}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:40}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="sticky top-0 z-30" style="background:var(--bg);border-bottom:1px solid var(--line)">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6 py-3">
+    <a href="#top" class="display text-xl font-extrabold">Karim Halawani</a>
+    <nav aria-label="Main" class="nav flex flex-wrap items-center gap-4">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button id="theme" class="chip" type="button" aria-pressed="false">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="top" class="mx-auto max-w-5xl px-6 pb-20 pt-16 md:pt-24" aria-labelledby="hero-h">
+    <h1 id="hero-h" class="display text-5xl font-extrabold leading-[1.05] md:text-7xl" style="max-width:15ch">
+      <span class="hw"><span>I</span></span> <span class="hw"><span>build</span></span> <span class="hw"><span>interfaces</span></span> <span class="hw"><span>that</span></span> <span class="hw"><span>everyone</span></span> <span class="hw"><span>can</span></span> <span class="hw"><span>use.</span></span>
+    </h1>
+    <p id="hero-p" class="muted mt-8 max-w-xl text-lg">I’m a front-end developer who designs and ships fast, keyboard-friendly, screen-reader-tested web apps and design systems.</p>
+    <div id="hero-cta" class="mt-8 flex flex-wrap gap-3">
+      <a class="btn" href="#work">See my work</a><a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <section id="work" class="reveal mx-auto max-w-5xl px-6 py-16" aria-labelledby="work-h">
+    <h2 id="work-h" class="display text-3xl font-extrabold md:text-4xl">Selected projects</h2>
+    <div class="mt-6 grid gap-4">
+      <div><p id="cat-l" class="mb-2 font-semibold">Category</p>
+        <div role="group" aria-labelledby="cat-l" id="cats" class="flex flex-wrap gap-2"></div></div>
+      <div><p id="skill-l" class="mb-2 font-semibold">Skill</p>
+        <div role="group" aria-labelledby="skill-l" id="skills" class="flex flex-wrap gap-2"></div></div>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <p id="status" class="muted" role="status" aria-live="polite"></p>
+      <button id="reset" class="chip" type="button" hidden>Clear filters</button>
+    </div>
+    <ul id="grid" class="mt-6 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3"></ul>
+    <p id="empty" class="muted mt-6" hidden>No projects match both filters. Clear a filter to see more.</p>
+  </section>
+
+  <section id="about" class="reveal mx-auto max-w-5xl px-6 py-16" aria-labelledby="about-h">
+    <h2 id="about-h" class="display text-3xl font-extrabold md:text-4xl">About</h2>
+    <p class="muted mt-5 max-w-2xl text-lg">I’ve spent six years building product interfaces for health, finance and civic-tech teams. I care about layouts that hold up on small screens, motion that explains rather than decorates, and pages that meet WCAG 2.2 AA before they ship.</p>
+  </section>
+
+  <section id="contact" class="reveal mx-auto max-w-5xl px-6 pb-24 pt-16" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="display text-3xl font-extrabold md:text-4xl">Let’s work together</h2>
+    <form id="form" class="mt-6 grid max-w-xl gap-5" novalidate aria-describedby="form-note">
+      <p id="form-note" class="muted">All fields are required.</p>
+      <div id="summary" class="err" role="alert" tabindex="-1" hidden></div>
+      <div><label for="name" class="font-semibold">Name</label>
+        <input class="field" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-e"><p class="err" id="name-e"></p></div>
+      <div><label for="email" class="font-semibold">Email</label>
+        <input class="field" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e"><p class="err" id="email-e"></p></div>
+      <div><label for="msg" class="font-semibold">Message</label>
+        <textarea class="field" id="msg" name="msg" rows="5" required aria-describedby="msg-e"></textarea><p class="err" id="msg-e"></p></div>
+      <div><button class="btn" type="submit">Send message</button></div>
+      <p id="ok" class="font-semibold" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="mx-auto max-w-5xl px-6 py-8" style="border-top:1px solid var(--line)">
+  <p class="muted text-sm">© 2026 Karim Halawani. Built with Tailwind CSS and GSAP.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="thumb"><img id="dlg-img" src="" alt=""></div>
+  <div class="p-6">
+    <p id="dlg-c" class="muted text-sm"></p>
+    <h2 id="dlg-t" class="display mt-1 text-2xl font-extrabold"></h2>
+    <p id="dlg-d" class="mt-4"></p>
+    <dl class="mt-4 grid gap-1"><div class="flex gap-2"><dt class="font-semibold">Role:</dt><dd id="dlg-r" class="muted"></dd></div><div class="flex gap-2"><dt class="font-semibold">Year:</dt><dd id="dlg-y" class="muted"></dd></div></dl>
+    <ul id="dlg-s" class="mt-4 flex list-none flex-wrap gap-2 p-0" aria-label="Skills used"></ul>
+    <button id="dlg-x" class="btn mt-6" type="button">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var P=[
+    {t:"Tidewatch",c:"app",s:["React","Accessibility"],y:2026,r:"Lead developer",img:"images/tidewatch.svg",alt:"Tidewatch live tide and swell chart interface preview",d:"Live tide and swell charts for small-boat sailors, readable in direct sun. Charts expose their data as tables for screen readers."},
+    {t:"Plainform",c:"system",s:["Tailwind","Accessibility"],y:2025,r:"Design engineer",img:"images/plainform.svg",alt:"Plainform accessible form component kit preview",d:"A form component kit with built-in labels, error handling and focus management, tested with NVDA, VoiceOver and keyboard only."},
+    {t:"Ledgerline",c:"app",s:["TypeScript","React"],y:2025,r:"Front-end developer",img:"images/ledgerline.svg",alt:"Ledgerline budgeting dashboard with bar charts and tables preview",d:"A budgeting dashboard with fully keyboard-operable tables and charts, and strict typing across the data layer."},
+    {t:"Gridlock",c:"lab",s:["GSAP"],y:2026,r:"Solo project",img:"images/gridlock.svg",alt:"Gridlock scroll-driven modular bento grid layout preview",d:"A scroll-driven grid that rearranges itself. Visitors who prefer reduced motion get a still version of the same layout."},
+    {t:"Fieldnotes",c:"app",s:["TypeScript","Accessibility"],y:2024,r:"Front-end developer",img:"images/fieldnotes.svg",alt:"Fieldnotes offline-first research notes app interface preview",d:"An offline-first notes app for researchers working in the field, with large touch targets and high-contrast themes."},
+    {t:"Kerning Club",c:"lab",s:["Tailwind"],y:2024,r:"Solo project",img:"images/kerning-club.svg",alt:"Kerning Club interactive typography spacing game preview",d:"A playable type-spacing game built with Tailwind and a little JavaScript. Every control works from the keyboard."},
+    {t:"Atlas UI",c:"system",s:["Tailwind","React","TypeScript"],y:2023,r:"Design system lead",img:"images/atlas-ui.svg",alt:"Atlas UI design tokens and component library preview",d:"Design tokens, themes and 40 documented components for a civic-tech team, each with an accessibility checklist."},
+    {t:"Pulse",c:"lab",s:["GSAP","React"],y:2023,r:"Solo project",img:"images/pulse.svg",alt:"Pulse sound-reactive audio waveform visualizer preview",d:"Sound-reactive shapes animated with GSAP. A pause button and reduced-motion support are built in."}
+  ];
+  var CATS=[["all","All"],["app","Web apps"],["system","Design systems"],["lab","Experiments"]];
+  var CL={app:"Web app",system:"Design system",lab:"Experiment"};
+  var SK=["All","React","Tailwind","GSAP","TypeScript","Accessibility"];
+  var $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G=window.gsap&&!reduce;
+  var state={cat:"all",skill:"All"};
+
+  // Build cards
+  var grid=$('grid');
+  P.forEach(function(p,i){
+    var li=document.createElement('li');li.className='card';
+    li.innerHTML='<div class="thumb"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"></div><div class="flex flex-1 flex-col gap-2 p-5">'+
+    '<p class="muted text-sm">'+CL[p.c]+'</p><h3 class="display text-xl font-extrabold"><button class="stretch" type="button" data-i="'+i+'" aria-haspopup="dialog">'+p.t+'<span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> – view details</span></button></h3>'+
+    '<ul class="mt-auto flex list-none flex-wrap gap-2 p-0 pt-2" aria-label="Skills used">'+p.s.map(function(s){return '<li class="tag">'+s+'</li>'}).join('')+'</ul></div>';
+    grid.appendChild(li);P[i].el=li;
+  });
+
+  // Filter groups (roving tabindex, arrow keys)
+  function group(host,items,key){
+    var btns=items.map(function(it,i){
+      var b=document.createElement('button');b.type='button';b.className='chip';
+      b.textContent=it[1];b.dataset.v=it[0];b.setAttribute('aria-pressed',i===0);b.tabIndex=i===0?0:-1;host.appendChild(b);return b});
+    function pick(b){state[key]=b.dataset.v;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b);x.tabIndex=x===b?0:-1});apply()}
+    btns.forEach(function(b,i){
+      b.addEventListener('click',function(){pick(b)});
+      b.addEventListener('keydown',function(e){
+        var n=null,L=btns.length;
+        if(e.key==='ArrowRight'||e.key==='ArrowDown')n=btns[(i+1)%L];
+        else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=btns[(i-1+L)%L];
+        else if(e.key==='Home')n=btns[0];else if(e.key==='End')n=btns[L-1];
+        if(n){e.preventDefault();n.focus();btns.forEach(function(x){x.tabIndex=x===n?0:-1})}
+      });
+    });
+    return {reset:function(){pick(btns[0])},btns:btns};
+  }
+  var gc=group($('cats'),CATS,'cat');
+  var gs=group($('skills'),SK.map(function(s){return [s,s]}),'skill');
+  $('reset').addEventListener('click',function(){state={cat:"all",skill:"All"};
+    gc.btns.concat(gs.btns).forEach(function(x,i){var first=x===gc.btns[0]||x===gs.btns[0];x.setAttribute('aria-pressed',first);x.tabIndex=first?0:-1});apply();gc.btns[0].focus()});
+
+  function match(p){return (state.cat==="all"||p.c===state.cat)&&(state.skill==="All"||p.s.indexOf(state.skill)>-1)}
+  function apply(instant){
+    var show=P.filter(match),hide=P.filter(function(p){return !match(p)});
+    var filtered=state.cat!=="all"||state.skill!=="All";
+    $('status').textContent='Showing '+show.length+' of '+P.length+' projects.';
+    $('reset').hidden=!filtered;$('empty').hidden=show.length>0;
+    function swap(){
+      hide.forEach(function(p){p.el.hidden=true});show.forEach(function(p){p.el.hidden=false});
+      if(G&&!instant&&show.length)gsap.fromTo(show.map(function(p){return p.el}),{opacity:0,y:14},{opacity:1,y:0,duration:.35,stagger:.05,ease:'power2.out',clearProps:'opacity,transform'});
+      if(window.ScrollTrigger)ScrollTrigger.refresh();
+    }
+    if(G&&!instant){var v=P.filter(function(p){return !p.el.hidden}).map(function(p){return p.el});v.length?gsap.to(v,{opacity:0,y:-8,duration:.15,onComplete:swap}):swap()}else swap();
+  }
+  apply(true);
+
+  // Details dialog (native <dialog>: focus trap, Esc, focus return)
+  var dlg=$('dlg');
+  grid.addEventListener('click',function(e){
+    var card=e.target.closest('li.card');if(!card)return;
+    var b=card.querySelector('button[data-i]');if(!b)return;
+    var p=P[b.dataset.i];
+    $('dlg-img').src=p.img;$('dlg-img').alt=p.alt;
+    $('dlg-c').textContent=CL[p.c];$('dlg-t').textContent=p.t;$('dlg-d').textContent=p.d;$('dlg-r').textContent=p.r;$('dlg-y').textContent=p.y;
+    $('dlg-s').innerHTML=p.s.map(function(s){return '<li class="tag">'+s+'</li>'}).join('');
+    dlg.showModal();if(G)gsap.fromTo(dlg,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out',clearProps:'opacity,transform'});
+  });
+  $('dlg-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  // Contact form validation
+  var F=$('form'),fields=[["name","Enter your name."],["email","Enter a valid email address, like name@example.com."],["msg","Write a short message."]];
+  F.addEventListener('submit',function(e){
+    e.preventDefault();$('ok').textContent='';var errs=[];
+    fields.forEach(function(f){
+      var i=$(f[0]),v=i.value.trim(),bad=!v||(f[0]==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+      i.setAttribute('aria-invalid',bad);$(f[0]+'-e').textContent=bad?f[1]:'';if(bad)errs.push([i,f[1]]);
+    });
+    var s=$('summary');
+    if(errs.length){s.hidden=false;s.textContent='Please fix '+errs.length+(errs.length>1?' fields':' field')+' before sending.';errs[0][0].focus()}
+    else{s.hidden=true;$('ok').textContent='Thanks, '+$('name').value.trim()+'. Your message is ready to send. (Demo form: connect it to a service like Formspree or EmailJS.)';F.reset()}
+  });
+  fields.forEach(function(f){$(f[0]).addEventListener('input',function(){this.setAttribute('aria-invalid',false);$(f[0]+'-e').textContent=''})});
+
+  // Theme (persisted in localStorage)
+  var root=document.documentElement,tb=$('theme'),saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  var dark=saved?saved==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  function setT(d){root.setAttribute('data-theme',d?'dark':'light');tb.setAttribute('aria-pressed',d);tb.textContent=d?'Light mode':'Dark mode';try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}}
+  setT(dark);tb.addEventListener('click',function(){dark=!dark;setT(dark)});
+
+
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)links.forEach(function(a){a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+x.target.id);if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','true')})})},{rootMargin:'-40% 0px -55% 0px'});
+  ['work','about','contact'].forEach(function(i){io.observe($(i))});
+
+ 
+  if(G){
+    gsap.timeline({defaults:{ease:'power3.out'}}).from('.hw span',{yPercent:110,duration:.8,stagger:.07}).from('#hero-p',{opacity:0,y:14,duration:.6},'-=.3').from('#hero-cta',{opacity:0,y:14,duration:.6},'-=.4');
+    if(window.ScrollTrigger){
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.reveal').forEach(function(s){gsap.from(s,{opacity:0,y:32,duration:.7,ease:'power2.out',scrollTrigger:{trigger:s,start:'top 85%',once:true}})});
+      gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{scrub:.3,start:0,end:'max'}});
+    }
+  }
+})();
+</script>
+</body>
+</html>
