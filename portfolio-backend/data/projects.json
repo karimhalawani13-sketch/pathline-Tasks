@@ -1,0 +1,4 @@
+[
+ {"id":"store","title":"Online store","summary":"A shop with a cart and checkout.","details":"Sample project. Replace it with your own work.","tags":["Node.js","Express"],"link":""},
+ {"id":"tasks","title":"Task manager","summary":"Plan and track daily work.","details":"Sample project with drag and drop lists.","tags":["JavaScript","CSS"],"link":""}
+]

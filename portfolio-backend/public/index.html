@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My portfolio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Your Name</h1><p>Web developer. Here is what I have built.</p><a href="#contact">Contact me</a></header>
+<main>
+  <section><h2>Projects</h2><p id="status" role="status">Loading projects…</p><div id="projects"></div></section>
+  <section id="contact"><h2>Contact me</h2>
+    <form id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name"><small data-for="name"></small></label>
+      <label>Email<input name="email" type="email" autocomplete="email"><small data-for="email"></small></label>
+      <label>Message<textarea name="message" rows="5"></textarea><small data-for="message"></small></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button>Send message</button><p id="result" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
