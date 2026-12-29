@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  api:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../portfolio-backend:/app
+    command: sh -c "npm ci --omit=dev && npm start"
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped

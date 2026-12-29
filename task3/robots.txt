@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karimhalawani13-sketch.github.io/pathline-Tasks/task3/sitemap.xml
